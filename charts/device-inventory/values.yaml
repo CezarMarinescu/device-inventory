@@ -1,8 +1,8 @@
 replicaCount: 2
 image:
   repository: ghcr.io/cezarmarinescu/device-inventory
-  tag: sha-87237a2
-  digest: "sha256:615261cdc67e476f89dbad111f6c7aae0d27265e5139a1819530ed3538d8d34b"
+  tag: sha-935dc35
+  digest: "sha256:854f1d61305c2c90bb33b3ec19f980bb9629d2707e28f15aa55ef10403e71a9a"
   pullPolicy: IfNotPresent
 database:
   secretName: postgres-credentials
