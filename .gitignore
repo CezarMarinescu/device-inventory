@@ -4,3 +4,4 @@ __pycache__/
 *.tfstate*
 .env
 .pytest_cache/
+*.tfplan

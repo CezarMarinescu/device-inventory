@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/kubernetes"
       version = "~> 3.6"
     }
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.3"
+    }
   }
 }
 
@@ -14,11 +18,9 @@ provider "kubernetes" {
   config_context = "kind-inventory"
 }
 
-resource "kubernetes_namespace_v1" "demo" {
-  metadata {
-    name = "terraform-demo"
-    labels = {
-      "managed-by" = "terraform"
-    }
+provider "helm" {
+  kubernetes = {
+    config_path    = pathexpand("~/.kube/config")
+    config_context = "kind-inventory"
   }
 }
