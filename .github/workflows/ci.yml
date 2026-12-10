@@ -5,11 +5,15 @@ on:
     branches: [main]
     paths-ignore:
       - "infra/**"
+      - "argocd/**"
+      - "monitoring/**"
       - ".github/workflows/terraform.yml"
   pull_request:
     branches: [main]
     paths-ignore:
       - "infra/**"
+      - "argocd/**"
+      - "monitoring/**"
       - ".github/workflows/terraform.yml"
 
 permissions:

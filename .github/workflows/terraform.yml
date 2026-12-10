@@ -5,11 +5,15 @@ on:
     branches: [main]
     paths:
       - "infra/**"
+      - "argocd/**"
+      - "monitoring/**"
       - ".github/workflows/terraform.yml"
   push:
     branches: [main]
     paths:
       - "infra/**"
+      - "argocd/**"
+      - "monitoring/**"
       - ".github/workflows/terraform.yml"
 
 permissions:

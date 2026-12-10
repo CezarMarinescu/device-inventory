@@ -1,0 +1,16 @@
+# kind: these control-plane parts only listen inside their own node,
+# so Prometheus can't reach them and would report them as "down".
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+grafana:
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
