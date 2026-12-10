@@ -5,6 +5,7 @@ import psycopg
 from psycopg.rows import dict_row
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from prometheus_fastapi_instrumentator import Instrumentator
 
 DATABASE_URL = os.environ["DATABASE_URL"]
 
@@ -46,8 +47,11 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Device Inventory API", version="1.2.1", lifespan=lifespan)
+app = FastAPI(title="Device Inventory API", version="1.3.0", lifespan=lifespan)
 
+Instrumentator(
+    excluded_handlers=["/metrics", "/health"],
+).instrument(app).expose(app, include_in_schema=False)
 
 @app.get("/health")
 def health():

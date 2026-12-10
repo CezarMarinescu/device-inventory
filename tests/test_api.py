@@ -47,3 +47,9 @@ def test_invalid_id_returns_422(client):
 def test_create_device_with_missing_field_returns_422(client):
     response = client.post("/devices", json={"name": "BROKEN"})
     assert response.status_code == 422
+
+def test_metrics_page(client):
+    client.get("/devices")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text
