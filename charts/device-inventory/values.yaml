@@ -1,8 +1,8 @@
 replicaCount: 2
 image:
   repository: ghcr.io/cezarmarinescu/device-inventory
-  tag: sha-7c699c5
-  digest: "sha256:4823bc7ea5478172ee43b3313d3df8d9392d6354f2b9273c95e24ca88dbe4909"
+  tag: sha-20a4283
+  digest: "sha256:6314d467480a9217205700dd6ff73b8f85a85aef699e79ebb2601a331f451b70"
   pullPolicy: IfNotPresent
 database:
   secretName: postgres-credentials
@@ -10,14 +10,12 @@ database:
   port: 5432
 service:
   port: 80
-
 metrics:
   serviceMonitor:
     enabled: true
     prometheusRelease: monitoring
   dashboard:
     enabled: true
-    
 resources:
   requests:
     cpu: 50m
