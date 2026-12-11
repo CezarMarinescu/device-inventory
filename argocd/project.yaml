@@ -18,3 +18,5 @@ spec:
       kind: Service
     - group: monitoring.coreos.com
       kind: ServiceMonitor
+    - group: ""
+      kind: ConfigMap

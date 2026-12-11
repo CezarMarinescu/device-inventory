@@ -15,6 +15,9 @@ metrics:
   serviceMonitor:
     enabled: true
     prometheusRelease: monitoring
+  dashboard:
+    enabled: true
+    
 resources:
   requests:
     cpu: 50m
