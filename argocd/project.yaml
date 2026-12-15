@@ -20,3 +20,5 @@ spec:
       kind: ServiceMonitor
     - group: ""
       kind: ConfigMap
+    - group: monitoring.coreos.com
+      kind: PrometheusRule

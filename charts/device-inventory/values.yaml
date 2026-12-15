@@ -16,6 +16,8 @@ metrics:
     prometheusRelease: monitoring
   dashboard:
     enabled: true
+  alerts:
+    enabled: true
 resources:
   requests:
     cpu: 50m
