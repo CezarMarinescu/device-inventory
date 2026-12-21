@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(*.tfstate)",
+      "Read(*.tfstate.*)",
+      "Read(*.tfplan)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(terraform apply *)",
+      "PowerShell(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "PowerShell(terraform destroy *)",
+      "Bash(kubectl delete *)",
+      "PowerShell(kubectl delete *)"
+    ]
+  }
+}
