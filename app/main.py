@@ -1,13 +1,17 @@
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import psycopg
 from psycopg.rows import dict_row
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from prometheus_fastapi_instrumentator import Instrumentator
 
 DATABASE_URL = os.environ["DATABASE_URL"]
+
+INDEX_HTML = Path(__file__).parent / "static" / "index.html"
 
 SEED_DEVICES = [
     ("LAP-001", "Windows 11", True),
@@ -47,11 +51,17 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Device Inventory API", version="1.3.0", lifespan=lifespan)
+app = FastAPI(title="Device Inventory API", version="1.4.0", lifespan=lifespan)
 
 Instrumentator(
     excluded_handlers=["/metrics", "/health"],
 ).instrument(app).expose(app, include_in_schema=False)
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(INDEX_HTML, media_type="text/html")
+
 
 @app.get("/health")
 def health():

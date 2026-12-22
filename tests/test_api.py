@@ -53,3 +53,16 @@ def test_metrics_page(client):
     response = client.get("/metrics")
     assert response.status_code == 200
     assert "http_requests_total" in response.text
+
+
+def test_index_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert "<form" in response.text
+    assert 'id="device-form"' in response.text
+
+
+def test_index_not_in_openapi(client):
+    paths = client.get("/openapi.json").json()["paths"]
+    assert "/" not in paths
