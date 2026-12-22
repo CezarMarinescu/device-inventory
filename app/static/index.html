@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device Inventory</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 48rem; padding: 0 1rem; color: #222; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #f4f4f4; }
+    form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    input[type="text"] { padding: 0.3rem; }
+    button { padding: 0.35rem 0.9rem; cursor: pointer; }
+    #status { min-height: 1.2em; }
+    #status.error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Device Inventory</h1>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>OS</th><th>Compliant</th></tr>
+    </thead>
+    <tbody id="devices"></tbody>
+  </table>
+
+  <h2>Add a device</h2>
+  <form id="device-form">
+    <label>Name <input type="text" name="name" required></label>
+    <label>OS <input type="text" name="os" required></label>
+    <label><input type="checkbox" name="compliant"> Compliant</label>
+    <button type="submit">Add</button>
+  </form>
+  <p id="status"></p>
+
+  <script>
+    const tbody = document.getElementById("devices");
+    const form = document.getElementById("device-form");
+    const statusEl = document.getElementById("status");
+
+    function setStatus(message, isError) {
+      statusEl.textContent = message;
+      statusEl.className = isError ? "error" : "";
+    }
+
+    function cell(text) {
+      const td = document.createElement("td");
+      td.textContent = text;
+      return td;
+    }
+
+    async function loadDevices() {
+      try {
+        const response = await fetch("/devices");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const devices = await response.json();
+        const rows = devices.map((d) => {
+          const tr = document.createElement("tr");
+          tr.append(cell(d.id), cell(d.name), cell(d.os), cell(d.compliant ? "Yes" : "No"));
+          return tr;
+        });
+        tbody.replaceChildren(...rows);
+      } catch (err) {
+        setStatus("Could not load devices: " + err.message, true);
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const device = {
+        name: form.elements.name.value.trim(),
+        os: form.elements.os.value.trim(),
+        compliant: form.elements.compliant.checked,
+      };
+      try {
+        const response = await fetch("/devices", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(device),
+        });
+        if (response.status !== 201) throw new Error("HTTP " + response.status);
+        form.reset();
+        setStatus("Device added.", false);
+        await loadDevices();
+      } catch (err) {
+        setStatus("Could not add device: " + err.message, true);
+      }
+    });
+
+    loadDevices();
+  </script>
+</body>
+</html>

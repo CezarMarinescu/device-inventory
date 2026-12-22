@@ -5,3 +5,6 @@ __pycache__/
 .env
 .pytest_cache/
 *.tfplan
+# Claude Code: personal files, never commit
+.claude/settings.local.json
+CLAUDE.local.md
